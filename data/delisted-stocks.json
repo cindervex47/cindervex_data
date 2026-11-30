@@ -1,12 +1,12 @@
 {
- "built": "2026-11-25",
+ "built": "2026-11-30",
  "complete": true,
  "counts": {
   "delisted": 3719,
-  "filings_read": 9791,
+  "filings_read": 9798,
   "moved": 272,
   "skipped": {
-   "not common stock": 5800
+   "not common stock": 5807
   },
   "with_ticker": 159,
   "without_ticker": 3560
