@@ -1,15 +1,15 @@
 {
- "built": "2026-11-30",
+ "built": "2026-12-07",
  "complete": true,
  "counts": {
-  "delisted": 3719,
-  "filings_read": 9798,
-  "moved": 272,
+  "delisted": 3729,
+  "filings_read": 9828,
+  "moved": 273,
   "skipped": {
-   "not common stock": 5807
+   "not common stock": 5826
   },
-  "with_ticker": 159,
-  "without_ticker": 3560
+  "with_ticker": 165,
+  "without_ticker": 3564
  },
  "end_dates": "Not in this list: each app sets the end date from the last price on or before the filing date.",
  "since": "2016-01-01",
@@ -15026,11 +15026,11 @@
    "company": "NETLIST INC",
    "exchange": "The Nasdaq Stock Market LLC",
    "filing_date": "2019-01-08",
-   "moved_why": null,
+   "moved_why": "listed on a big exchange today",
    "reason": "removed_by_exchange",
    "reason_text": "Removed by the exchange (did not meet its listing rules)",
    "security": "Common Stock",
-   "status": "delisted",
+   "status": "moved",
    "suspended_date": "2018-09-27",
    "ticker_source": "regulator records",
    "tickers": [
@@ -22586,7 +22586,7 @@
    "company": "Valaris plc",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2020-09-04",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": "has a later delisting filing, so it was listed again",
    "reason": "removed_by_exchange",
    "reason_text": "Removed by the exchange (did not meet its listing rules)",
    "security": "Class A ordinary shares",
@@ -52775,10 +52775,8 @@
    "security": "Common Stock",
    "status": "delisted",
    "suspended_date": null,
-   "ticker_source": "regulator records",
-   "tickers": [
-    "ANSS"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0001354457-25-000685",
@@ -59993,11 +59991,11 @@
    "company": "Smart Powerr Corp.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-10-08",
-   "moved_why": null,
+   "moved_why": "listed on a big exchange today",
    "reason": "removed_by_exchange",
    "reason_text": "Removed by the exchange (did not meet its listing rules)",
    "security": "Common Stock",
-   "status": "delisted",
+   "status": "moved",
    "suspended_date": "2026-07-21",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60449,11 +60447,11 @@
    "company": "NorthWestern Energy Group, Inc.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-11-13",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60466,11 +60464,11 @@
    "company": "Integer Holdings Corp",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-17",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-17",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60483,11 +60481,11 @@
    "company": "Pacira BioSciences, Inc.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-11-17",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "common stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60500,16 +60498,14 @@
    "company": "SOUNDTHINKING, INC.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-11-18",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
-   "ticker_source": "regulator records",
-   "tickers": [
-    "SSTI"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0000876661-26-000930",
@@ -60551,16 +60547,14 @@
    "company": "IMPACT BIOMEDICAL INC.",
    "exchange": "NYSE AMERICAN LLC",
    "filing_date": "2026-11-18",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-18",
-   "ticker_source": "regulator records",
-   "tickers": [
-    "IBO"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0000876661-26-000927",
@@ -60568,11 +60562,11 @@
    "company": "ACCENDRA HEALTH INC/VA/",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-18",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "removed_by_exchange",
    "reason_text": "Removed by the exchange (did not meet its listing rules)",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60586,16 +60580,14 @@
    "company": "LUXFER HOLDINGS PLC",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-19",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Ordinary Shares",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-19",
-   "ticker_source": "regulator records",
-   "tickers": [
-    "LXFR"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0001143313-26-000061",
@@ -60620,11 +60612,11 @@
    "company": "Utz Brands, Inc.",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-20",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Class A Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-20",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60637,11 +60629,11 @@
    "company": "DWS MUNICIPAL INCOME TRUST",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-20",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Shares",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-16",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60654,17 +60646,205 @@
    "company": "Inflection Point Acquisition Corp. VI",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-11-23",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Class A Ordinary Shares, Warrants, Units",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
     "IPFX",
     "IPFXU",
     "IPFXW"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000967",
+   "cik": "1819928",
+   "company": "DoubleVerify Holdings, Inc.",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-11-30",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-11-30",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "DV"
+   ]
+  },
+  {
+   "accession": "0001143313-26-000064",
+   "cik": "1923780",
+   "company": "Northann Corp.",
+   "exchange": "NYSE AMERICAN LLC",
+   "filing_date": "2026-11-30",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "NCL"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000969",
+   "cik": "2002473",
+   "company": "Bowhead Specialty Holdings Inc.",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-11-30",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-11-30",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "BOW"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000972",
+   "cik": "1057060",
+   "company": "MARINEMAX INC",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-01",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-12-01",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "HZO"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001119",
+   "cik": "1527753",
+   "company": "Personalis, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-01",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "PSNL"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000975",
+   "cik": "314808",
+   "company": "Valaris Ltd",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-01",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common shares; Warrants",
+   "status": "moved",
+   "suspended_date": "2026-12-01",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "VAL",
+    "VAL-WT"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001120",
+   "cik": "703604",
+   "company": "Distribution Solutions Group, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-01",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "DSGR"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000981",
+   "cik": "2029118",
+   "company": "INFINITY NATURAL RESOURCES, INC.",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-02",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Class A Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-12-02",
+   "ticker_source": "filing note",
+   "tickers": [
+    "INR"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001128",
+   "cik": "842023",
+   "company": "BIO-TECHNE Corp",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-02",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "common stock",
+   "status": "moved",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "TECH"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000979",
+   "cik": "874761",
+   "company": "AES CORP",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-02",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-12-02",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "AES"
+   ]
+  },
+  {
+   "accession": "0000876661-26-000991",
+   "cik": "1581804",
+   "company": "Navigator Holdings Ltd.",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-03",
+   "moved_why": null,
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Ordinary Shares",
+   "status": "delisted",
+   "suspended_date": "2026-12-03",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "NVGS"
    ]
   }
  ],
