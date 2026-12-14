@@ -1,15 +1,15 @@
 {
- "built": "2026-12-07",
+ "built": "2026-12-14",
  "complete": true,
  "counts": {
-  "delisted": 3729,
-  "filings_read": 9828,
-  "moved": 273,
+  "delisted": 3753,
+  "filings_read": 9862,
+  "moved": 267,
   "skipped": {
-   "not common stock": 5826
+   "not common stock": 5842
   },
-  "with_ticker": 165,
-  "without_ticker": 3564
+  "with_ticker": 184,
+  "without_ticker": 3569
  },
  "end_dates": "Not in this list: each app sets the end date from the last price on or before the filing date.",
  "since": "2016-01-01",
@@ -22594,8 +22594,7 @@
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
-    "VAL",
-    "VAL-WT"
+    "VAL"
    ]
   },
   {
@@ -59715,7 +59714,8 @@
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
-    "AMZE"
+    "AMZE",
+    "AMZED"
    ]
   },
   {
@@ -59991,11 +59991,11 @@
    "company": "Smart Powerr Corp.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-10-08",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "removed_by_exchange",
    "reason_text": "Removed by the exchange (did not meet its listing rules)",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-07-21",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60385,10 +60385,8 @@
    "security": "Common Stock",
    "status": "delisted",
    "suspended_date": "2026-11-02",
-   "ticker_source": "regulator records",
-   "tickers": [
-    "CBZ"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0001354457-26-001058",
@@ -60635,10 +60633,8 @@
    "security": "Common Shares",
    "status": "delisted",
    "suspended_date": "2026-11-16",
-   "ticker_source": "regulator records",
-   "tickers": [
-    "KTF"
-   ]
+   "ticker_source": null,
+   "tickers": []
   },
   {
    "accession": "0001354457-26-001110",
@@ -60665,11 +60661,11 @@
    "company": "DoubleVerify Holdings, Inc.",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-30",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-30",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60699,11 +60695,11 @@
    "company": "Bowhead Specialty Holdings Inc.",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-11-30",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-11-30",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60716,11 +60712,11 @@
    "company": "MARINEMAX INC",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-12-01",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-12-01",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60733,11 +60729,11 @@
    "company": "Personalis, Inc.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-12-01",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60750,16 +60746,15 @@
    "company": "Valaris Ltd",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-12-01",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common shares; Warrants",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-12-01",
    "ticker_source": "regulator records",
    "tickers": [
-    "VAL",
-    "VAL-WT"
+    "VAL"
    ]
   },
   {
@@ -60768,11 +60763,11 @@
    "company": "Distribution Solutions Group, Inc.",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-12-01",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60802,11 +60797,11 @@
    "company": "BIO-TECHNE Corp",
    "exchange": "Nasdaq Stock Market LLC",
    "filing_date": "2026-12-02",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "common stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": null,
    "ticker_source": "regulator records",
    "tickers": [
@@ -60819,11 +60814,11 @@
    "company": "AES CORP",
    "exchange": "NEW YORK STOCK EXCHANGE LLC",
    "filing_date": "2026-12-02",
-   "moved_why": "listed on a big exchange today",
+   "moved_why": null,
    "reason": "merger_or_buyout",
    "reason_text": "Merger, buyout or shares retired",
    "security": "Common Stock",
-   "status": "moved",
+   "status": "delisted",
    "suspended_date": "2026-12-02",
    "ticker_source": "regulator records",
    "tickers": [
@@ -60842,9 +60837,319 @@
    "security": "Ordinary Shares",
    "status": "delisted",
    "suspended_date": "2026-12-03",
+   "ticker_source": null,
+   "tickers": []
+  },
+  {
+   "accession": "0001354457-26-001141",
+   "cik": "1817511",
+   "company": "SOCIETY PASS INCORPORATED.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-07",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": "2026-05-21",
    "ticker_source": "regulator records",
    "tickers": [
-    "NVGS"
+    "SOPAQ",
+    "SOPA"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001138",
+   "cik": "1826892",
+   "company": "BioAtla, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-07",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "common stock",
+   "status": "delisted",
+   "suspended_date": "2026-08-31",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "BCAB"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001140",
+   "cik": "1835615",
+   "company": "Meihua International Medical Technologies Co., Ltd.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-07",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Class A Ordinary Shares",
+   "status": "delisted",
+   "suspended_date": "2025-12-09",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "MHUAF"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001145",
+   "cik": "1864531",
+   "company": "VSEE HEALTH, INC.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-07",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock and Warrants",
+   "status": "delisted",
+   "suspended_date": "2026-08-06",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "VSEE",
+    "VSEEW"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001149",
+   "cik": "1831979",
+   "company": "Stardust Power Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-08",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock, Warrants",
+   "status": "delisted",
+   "suspended_date": "2026-10-23",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "SDST",
+    "SDSTW"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001154",
+   "cik": "2112446",
+   "company": "JATT II Acquisition Corp.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-08",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Ordinary Shares",
+   "status": "moved",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "JATT"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001155",
+   "cik": "1380106",
+   "company": "RAPID MICRO BIOSYSTEMS, INC.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-09",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Class A Common Stock",
+   "status": "moved",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "RPID"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001162",
+   "cik": "1738177",
+   "company": "Cambium Networks Corp",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-09",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Ordinary Shares",
+   "status": "delisted",
+   "suspended_date": null,
+   "ticker_source": "regulator records",
+   "tickers": [
+    "CMBMF"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001164",
+   "cik": "1969475",
+   "company": "Bayview Acquisition Corp",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-09",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Ordinary Shares, Rights, Units",
+   "status": "delisted",
+   "suspended_date": "2026-07-07",
+   "ticker_source": null,
+   "tickers": []
+  },
+  {
+   "accession": "0001354457-26-001171",
+   "cik": "1562733",
+   "company": "Synergy CHC Corp.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-10",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": "2026-09-18",
+   "ticker_source": null,
+   "tickers": []
+  },
+  {
+   "accession": "0001354457-26-001170",
+   "cik": "1720893",
+   "company": "BX Liquidation, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-10",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": "2026-09-08",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "BTAIQ",
+    "BTAI"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001168",
+   "cik": "1964664",
+   "company": "ORIENTAL RISE HOLDINGS Ltd",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-10",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Ordinary Shares",
+   "status": "delisted",
+   "suspended_date": "2026-06-24",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "ORISF"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001189",
+   "cik": "1425627",
+   "company": "SOBR Safe, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": "2026-09-16",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "SOBR"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001180",
+   "cik": "1821806",
+   "company": "Leslie's, Inc.",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock",
+   "status": "delisted",
+   "suspended_date": "2026-10-06",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "LESLQ",
+    "LESL"
+   ]
+  },
+  {
+   "accession": "0000876661-26-001001",
+   "cik": "1821825",
+   "company": "Organon & Co.",
+   "exchange": "NEW YORK STOCK EXCHANGE LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": "listed on a big exchange today",
+   "reason": "merger_or_buyout",
+   "reason_text": "Merger, buyout or shares retired",
+   "security": "Common Stock",
+   "status": "moved",
+   "suspended_date": "2026-12-11",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "OGN"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001181",
+   "cik": "1884046",
+   "company": "Spark I Acquisition Corp",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Class A Ordinary Shares, Units, Warrants",
+   "status": "delisted",
+   "suspended_date": "2026-10-07",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "SPKLF",
+    "SPKUF",
+    "SPKWF"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001182",
+   "cik": "1978528",
+   "company": "Quetta Acquisition Corp",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Common Stock, Rights, Units",
+   "status": "delisted",
+   "suspended_date": "2026-10-14",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "QETA",
+    "QETAR",
+    "QETAU"
+   ]
+  },
+  {
+   "accession": "0001354457-26-001190",
+   "cik": "2020987",
+   "company": "YHN Acquisition I Ltd",
+   "exchange": "Nasdaq Stock Market LLC",
+   "filing_date": "2026-12-11",
+   "moved_why": null,
+   "reason": "removed_by_exchange",
+   "reason_text": "Removed by the exchange (did not meet its listing rules)",
+   "security": "Ordinary Shares, Rights, Units",
+   "status": "delisted",
+   "suspended_date": "2026-10-30",
+   "ticker_source": "regulator records",
+   "tickers": [
+    "YHNAF",
+    "YHNUF"
    ]
   }
  ],
