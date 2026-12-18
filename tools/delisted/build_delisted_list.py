@@ -207,6 +207,7 @@ TICKER_STOP = {'THE', 'A', 'AN', 'OF', 'AND', 'FOR', 'ON', 'IS', 'WAS'}
 COVER_TAGGED_FORMS = ('10-K', '10-Q', '8-K', '20-F', '40-F', '10-K/A', '10-Q/A', '8-K/A', '20-F/A')
 COVER_TEXT_FORMS = ('10-K', '10-Q', '10-K405', '10-KSB', '10-QSB', '20-F', '40-F', 'DEFM14A', 'DEF 14A', 'SC 14D9', 'S-1', '424B4')
 COVER_TEXT_LIMIT = 4_000_000
+OLD_TICKER_TRIES = 3          # a page that failed this many runs is left out (counted as no ticker found)
 NOT_TICKERS = {'NASDAQ', 'NYSE', 'AMEX', 'ARCA', 'MKT', 'LLC', 'INC', 'CORP', 'THE', 'LP', 'NA', 'N', 'A', 'NONE', 'PLC',
                'USD', 'US', 'SEC', 'ADS', 'ADR', 'NV', 'SA', 'AG', 'LTD', 'CO', 'GLOBAL', 'SELECT', 'MARKET', 'CAPITAL',
                'STOCK', 'EXCHANGE', 'CLASS', 'COMMON', 'TRADING', 'SYMBOL', 'SYMBOLS', 'NAME', 'EACH', 'OF', 'ON', 'WHICH',
@@ -474,15 +475,22 @@ def run(state, fetch, today=None, deadline=None, save=None, log=print):
             since_save = 0
     # lab216 (D-247): the old ticker of each common-stock filing whose note gave none, read once and kept
     looked = state.setdefault('old_tickers', {})
+    failed = state.setdefault('old_ticker_errors', {})
+    in_a_row = 0
     for acc, f in sorted(state['filings'].items(), key=lambda kv: kv[1].get('filing_date', ''), reverse=True):
-        if 'issuer_cik' not in f or f.get('note_tickers') or acc in looked:
+        if 'issuer_cik' not in f or f.get('note_tickers') or acc in looked or failed.get(acc, 0) >= OLD_TICKER_TRIES:
             continue
         if deadline and time.monotonic() > deadline:
             return False
         try:
             got = old_tickers(f['issuer_cik'], f['filing_date'], fetch)
-        except OSError:                                  # the regulator is not answering: leave the rest for the next run
-            break
+            in_a_row = 0
+        except OSError:                                  # one page that keeps failing is skipped and tried again next run
+            failed[acc] = failed.get(acc, 0) + 1
+            in_a_row += 1
+            if in_a_row >= 5:                            # the regulator is not answering at all: the next run carries on
+                return False
+            continue
         except (ValueError, KeyError, TypeError):        # a page that can't be read counts as no ticker found
             got = {'tickers': [], 'source': None}
         got['checked'] = today.isoformat()
