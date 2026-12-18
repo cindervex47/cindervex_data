@@ -207,6 +207,7 @@ TICKER_STOP = {'THE', 'A', 'AN', 'OF', 'AND', 'FOR', 'ON', 'IS', 'WAS'}
 COVER_TAGGED_FORMS = ('10-K', '10-Q', '8-K', '20-F', '40-F', '10-K/A', '10-Q/A', '8-K/A', '20-F/A')
 COVER_TEXT_FORMS = ('10-K', '10-Q', '10-K405', '10-KSB', '10-QSB', '20-F', '40-F', 'DEFM14A', 'DEF 14A', 'SC 14D9', 'S-1', '424B4')
 COVER_TEXT_LIMIT = 4_000_000
+MERGER_FORMS = ('DEFM14A', 'DEF 14A', 'SC 14D9')
 OLD_TICKER_TRIES = 3          # a page that failed this many runs is left out (counted as no ticker found)
 NOT_TICKERS = {'NASDAQ', 'NYSE', 'AMEX', 'ARCA', 'MKT', 'LLC', 'INC', 'CORP', 'THE', 'LP', 'NA', 'N', 'A', 'NONE', 'PLC',
                'USD', 'US', 'SEC', 'ADS', 'ADR', 'NV', 'SA', 'AG', 'LTD', 'CO', 'GLOBAL', 'SELECT', 'MARKET', 'CAPITAL',
@@ -295,7 +296,9 @@ def old_tickers(cik, filing_date, fetch):
         got = tagged_symbols(page) if page else []
         if got:
             return {'tickers': share_first(got), 'source': 'company cover page (%s, %s)' % (f[0], f[1])}
-    for f in [f for f in before if f[0] in COVER_TEXT_FORMS and f[3]][:4]:
+    texts = [f for f in before if f[0] in COVER_TEXT_FORMS and f[3]]
+    texts = sorted(texts, key=lambda f: 1 if f[0] in MERGER_FORMS else 0)[:4]   # a merger filing names the buyer too: last
+    for f in texts:
         page = fetch(doc(f))
         got = text_symbols(page[:COVER_TEXT_LIMIT]) if page else []
         if got:
@@ -522,9 +525,6 @@ def build_list(state, listed_today, today=None, complete=True):
             found = (state.get('old_tickers') or {}).get(acc) or {}
             if f.get('note_tickers'):
                 tickers, source = list(f['note_tickers']), 'filing note'
-            elif found.get('tickers'):                   # lab216: from the company's own filings, then today's records after
-                tickers = list(found['tickers']) + [t for t in ticker_candidates(comp.get('tickers') or []) if t not in found['tickers']]
-                source = found['source']
             elif comp.get('tickers'):
                 tickers, source = ticker_candidates(comp['tickers']), 'regulator records'
             elif today_rows:
@@ -534,6 +534,9 @@ def build_list(state, listed_today, today=None, complete=True):
                 'cik': cik, 'company': f.get('company'), 'security': f.get('security'), 'exchange': f.get('exchange'),
                 'filing_date': fdate, 'suspended_date': f.get('suspended_date'), 'accession': acc,
                 'tickers': tickers, 'ticker_source': source,
+                # lab216 (D-247): tickers read from the company's own filings, kept apart: a merger filing also names the
+                # buyer's ticker, so the app tries these only after the tickers above and needs the dates to agree for each
+                'filing_tickers': [t for t in found.get('tickers') or [] if t not in tickers], 'filing_ticker_source': found.get('source'),
                 'reason': reason, 'reason_text': REASONS[reason],
                 'status': 'moved' if why else 'delisted', 'moved_why': why,
             })
@@ -553,7 +556,8 @@ def build_list(state, listed_today, today=None, complete=True):
         'counts': {
             'delisted': len(dead), 'moved': len(stocks) - len(dead),
             'with_ticker': sum(1 for s in dead if s['tickers']), 'without_ticker': sum(1 for s in dead if not s['tickers']),
-            'ticker_from_filings': sum(1 for s in dead if (s['ticker_source'] or '').startswith('company ')),
+            'ticker_from_filings': sum(1 for s in dead if s['filing_tickers']),
+            'any_ticker': sum(1 for s in dead if s['tickers'] or s['filing_tickers']),
             'filings_read': len(state['filings']), 'skipped': skipped,
         },
         'stocks': stocks,
