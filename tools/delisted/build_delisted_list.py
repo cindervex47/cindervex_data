@@ -13,6 +13,10 @@ What it keeps (Kai's checks, step a):
   * the filing has no ticker: tickers come from the regulator's records or the filing's own note when they
     give one; each user's app confirms against Alpaca's stock list (name + dates) and sets the end date from
     Alpaca's last candle (decisions 1-2, 24 Nov). This list never contains Alpaca data.
+  * lab216 (D-247, Kai's A, 18 Dec): when the filing gives no ticker, the old ticker is read once from the
+    company's own filings before the delisting: the tagged cover page (dei:TradingSymbol, 2019 on), else the
+    text of its last reports ("under the symbol ..."). Common shares come before units, warrants and rights.
+    Measured first on 100 stocks the apps could not match: 82 got prices (18 Dec).
 
 Runs on GitHub once a week in the public project cindervex47/cindervex_data (free minutes; moved there 24 Nov
 after the private website project ran out of minutes); a copy of this script lives there. The first run backfills 2016 onward; it stops itself
@@ -199,6 +203,105 @@ TICKER_PATTERNS = [
 TICKER_STOP = {'THE', 'A', 'AN', 'OF', 'AND', 'FOR', 'ON', 'IS', 'WAS'}
 
 
+# lab216 (D-247): the old ticker from the company's own filings
+COVER_TAGGED_FORMS = ('10-K', '10-Q', '8-K', '20-F', '40-F', '10-K/A', '10-Q/A', '8-K/A', '20-F/A')
+COVER_TEXT_FORMS = ('10-K', '10-Q', '10-K405', '10-KSB', '10-QSB', '20-F', '40-F', 'DEFM14A', 'DEF 14A', 'SC 14D9', 'S-1', '424B4')
+COVER_TEXT_LIMIT = 4_000_000
+NOT_TICKERS = {'NASDAQ', 'NYSE', 'AMEX', 'ARCA', 'MKT', 'LLC', 'INC', 'CORP', 'THE', 'LP', 'NA', 'N', 'A', 'NONE', 'PLC',
+               'USD', 'US', 'SEC', 'ADS', 'ADR', 'NV', 'SA', 'AG', 'LTD', 'CO', 'GLOBAL', 'SELECT', 'MARKET', 'CAPITAL',
+               'STOCK', 'EXCHANGE', 'CLASS', 'COMMON', 'TRADING', 'SYMBOL', 'SYMBOLS', 'NAME', 'EACH', 'OF', 'ON', 'WHICH',
+               'REGISTERED', 'TITLE', 'PAR', 'VALUE', 'PER', 'SHARE', 'SHARES', 'ORDINARY', 'WARRANTS', 'UNITS', 'RIGHTS',
+               'AMERICAN', 'FORM', 'II', 'III', 'IV', 'ETF', 'OTC', 'PINK', 'OTCQB', 'OTCQX', 'BATS', 'CBOE', 'BZX'}
+_TICKER = re.compile(r'^[A-Z]{1,5}(?:\.[A-Z]{1,2})?$')
+_NOT_SHARE = re.compile(r'(?:\.(?:U|UN|W|WS|WT|R|RT)$|^[A-Z]{4}[UWR]$|^[A-Z]{4}WS?$)')
+COVER_PHRASES = [
+    re.compile(r'under\s+the\s+(?:trading\s+|ticker\s+)?symbols?\s*["“\'\(]*\s*([A-Z]{1,5}(?:\.[A-Z])?)'),
+    re.compile(r'\((?:NASDAQ|Nasdaq|NYSE|NYSE\s+American|NYSE\s+MKT|NYSE\s+Amex|AMEX|NYSE\s+Arca)[A-Za-z\s]*:\s*([A-Z]{1,5}(?:\.[A-Z])?)\)'),
+    re.compile(r'ticker\s+symbol\s*["“\'\(]*\s*([A-Z]{1,5}(?:\.[A-Z])?)'),
+    re.compile(r'Trading\s+Symbol\(?s?\)?\s*:?\s*([A-Z]{1,5}(?:\.[A-Z])?)\b'),
+]
+
+
+def clean_ticker(text):
+    import html as _html
+    t = _html.unescape(re.sub(r'<[^>]+>', '', text or '')).strip().upper().replace(' ', '').replace('-', '.')
+    return t if _TICKER.match(t) and t not in NOT_TICKERS else None
+
+
+def tagged_symbols(page):
+    """Inline-tagged cover page (2019 on) -> its dei:TradingSymbol values."""
+    import html as _html
+    text = page.decode('utf-8', 'replace') if isinstance(page, bytes) else page
+    found = []
+    for m in re.finditer(r'<ix:nonNumeric[^>]*name="dei:TradingSymbol"[^>]*>(.*?)</ix:nonNumeric>', text, re.S | re.I):
+        for part in re.split(r'[,/;]|\band\b', _html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))):
+            t = clean_ticker(part)
+            if t and t not in found:
+                found.append(t)
+    return found
+
+
+def text_symbols(page):
+    """Older reports: 'under the symbol "XXX"', '(NASDAQ: XXX)', and the Trading Symbol(s) column of the cover."""
+    import html as _html
+    text = page.decode('utf-8', 'replace') if isinstance(page, bytes) else page
+    text = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', text)))
+    found = []
+    for pat in COVER_PHRASES:
+        for m in pat.finditer(text):
+            t = clean_ticker(m.group(1))
+            if t and t not in found:
+                found.append(t)
+    i = text.find('Trading Symbol')
+    if i >= 0:
+        for tok in re.findall(r'\b[A-Z]{1,5}(?:\.[A-Z])?\b', text[i + 14:i + 600]):
+            t = clean_ticker(tok)
+            if t and t not in found:
+                found.append(t)
+    return found[:6]
+
+
+def share_first(tickers):
+    """Common shares before units, warrants and rights (a SPAC's cover lists its units first)."""
+    return sorted(tickers, key=lambda t: 1 if _NOT_SHARE.search(t) else 0)
+
+
+def submissions_filings(doc):
+    """A submissions JSON block (the 'recent' block or an extra file) -> [(form, date, accession, document, tagged)]."""
+    n = len(doc.get('form') or [])
+    docs, tags = doc.get('primaryDocument') or [''] * n, doc.get('isInlineXBRL') or [0] * n
+    return [(doc['form'][i], doc['filingDate'][i], doc['accessionNumber'][i], docs[i], bool(tags[i])) for i in range(n)]
+
+
+def old_tickers(cik, filing_date, fetch):
+    """The company's own filings up to the delisting date -> {'tickers': [...], 'source': ...}. Never guesses."""
+    raw = fetch('%s/submissions/CIK%010d.json' % (DATA, int(cik)))
+    if raw is None:
+        return {'tickers': [], 'source': None}
+    sub = json.loads(raw)
+    fl = submissions_filings((sub.get('filings') or {}).get('recent') or {})
+    if not fl or min(f[1] for f in fl) > filing_date:
+        for f in (sub.get('filings') or {}).get('files') or []:
+            extra = fetch('%s/submissions/%s' % (DATA, f.get('name')))
+            if extra:
+                fl += submissions_filings(json.loads(extra))
+    before = sorted([f for f in fl if f[1] and f[1] <= filing_date], key=lambda f: f[1], reverse=True)
+
+    def doc(f):
+        return '%s/Archives/edgar/data/%d/%s/%s' % (WWW, int(cik), f[2].replace('-', ''), f[3])
+    for f in [f for f in before if f[4] and f[0] in COVER_TAGGED_FORMS][:3]:
+        page = fetch(doc(f))
+        got = tagged_symbols(page) if page else []
+        if got:
+            return {'tickers': share_first(got), 'source': 'company cover page (%s, %s)' % (f[0], f[1])}
+    for f in [f for f in before if f[0] in COVER_TEXT_FORMS and f[3]][:4]:
+        page = fetch(doc(f))
+        got = text_symbols(page[:COVER_TEXT_LIMIT]) if page else []
+        if got:
+            return {'tickers': share_first(got), 'source': 'company filing text (%s, %s)' % (f[0], f[1])}
+    return {'tickers': [], 'source': None}
+
+
 def note_tickers(note):
     found = []
     for p in TICKER_PATTERNS:
@@ -369,6 +472,25 @@ def run(state, fetch, today=None, deadline=None, save=None, log=print):
         if save and since_save >= 200:
             save(state)
             since_save = 0
+    # lab216 (D-247): the old ticker of each common-stock filing whose note gave none, read once and kept
+    looked = state.setdefault('old_tickers', {})
+    for acc, f in sorted(state['filings'].items(), key=lambda kv: kv[1].get('filing_date', ''), reverse=True):
+        if 'issuer_cik' not in f or f.get('note_tickers') or acc in looked:
+            continue
+        if deadline and time.monotonic() > deadline:
+            return False
+        try:
+            got = old_tickers(f['issuer_cik'], f['filing_date'], fetch)
+        except OSError:                                  # the regulator is not answering: leave the rest for the next run
+            break
+        except (ValueError, KeyError, TypeError):        # a page that can't be read counts as no ticker found
+            got = {'tickers': [], 'source': None}
+        got['checked'] = today.isoformat()
+        looked[acc] = got
+        since_save += 1
+        if save and since_save >= 100:
+            save(state)
+            since_save = 0
     return True
 
 
@@ -389,8 +511,12 @@ def build_list(state, listed_today, today=None, complete=True):
             later = i + 1 < len(items)
             why = moved_reason(fdate, comp, current_big, later)
             tickers, source = [], None
+            found = (state.get('old_tickers') or {}).get(acc) or {}
             if f.get('note_tickers'):
                 tickers, source = list(f['note_tickers']), 'filing note'
+            elif found.get('tickers'):                   # lab216: from the company's own filings, then today's records after
+                tickers = list(found['tickers']) + [t for t in ticker_candidates(comp.get('tickers') or []) if t not in found['tickers']]
+                source = found['source']
             elif comp.get('tickers'):
                 tickers, source = ticker_candidates(comp['tickers']), 'regulator records'
             elif today_rows:
@@ -419,6 +545,7 @@ def build_list(state, listed_today, today=None, complete=True):
         'counts': {
             'delisted': len(dead), 'moved': len(stocks) - len(dead),
             'with_ticker': sum(1 for s in dead if s['tickers']), 'without_ticker': sum(1 for s in dead if not s['tickers']),
+            'ticker_from_filings': sum(1 for s in dead if (s['ticker_source'] or '').startswith('company ')),
             'filings_read': len(state['filings']), 'skipped': skipped,
         },
         'stocks': stocks,
@@ -447,6 +574,7 @@ def main(argv=None):
         fetcher.count, complete, c['delisted'], c['with_ticker'], c['without_ticker'], c['moved'], c['skipped']))
     sivb = [s for s in out['stocks'] if s['cik'] == '719739']
     print('SIVB check:', json.dumps(sivb))
+    print('old tickers from company filings: %d' % c.get('ticker_from_filings', 0))
     if 'GITHUB_OUTPUT' in __import__('os').environ:
         with open(__import__('os').environ['GITHUB_OUTPUT'], 'a') as fh:
             fh.write('complete=%s\n' % ('true' if complete else 'false'))
